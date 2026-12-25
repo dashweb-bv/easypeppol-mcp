@@ -1,0 +1,63 @@
+{
+  "name": "easypeppol-mcp",
+  "version": "1.5.0",
+  "description": "MCP server for Peppol: send, follow and receive e-invoices from ChatGPT, Claude, Gemini, Copilot, Cursor and other MCP clients.",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "peppol",
+    "e-invoice",
+    "e-invoicing",
+    "einvoice",
+    "einvoicing",
+    "peppol-api",
+    "peppol-bis",
+    "ubl",
+    "invoice",
+    "invoicing",
+    "credit-note"
+  ],
+  "homepage": "https://www.budgetinvoice.com/features/peppol-mcp",
+  "bugs": "https://github.com/dashweb-bv/easypeppol-mcp/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dashweb-bv/easypeppol-mcp.git"
+  },
+  "mcpName": "io.github.dashweb-bv/easypeppol-mcp",
+  "license": "MIT",
+  "author": "Dashweb B.V.",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22.12"
+  },
+  "bin": {
+    "easypeppol-mcp": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/**/*.js",
+    "dist/**/*.d.ts"
+  ],
+  "scripts": {
+    "check": "tsc -p tsconfig.lib.json && node --test",
+    "prepack": "tsc -p tsconfig.lib.json"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.6.0"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.6.0",
+    "@types/node": "26.6.12",
+    "typescript": "6.0.3"
+  }
+}

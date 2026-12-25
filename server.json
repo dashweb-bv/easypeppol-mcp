@@ -1,0 +1,36 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.dashweb-bv/easypeppol-mcp",
+  "title": "Peppol",
+  "description": "Send, follow and receive Peppol e-invoices and credit notes, with or without UBL.",
+  "websiteUrl": "https://www.budgetinvoice.com/features/peppol-mcp",
+  "repository": {
+    "url": "https://github.com/dashweb-bv/easypeppol-mcp",
+    "source": "github"
+  },
+  "version": "1.5.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.budgetinvoice.com/mcp/peppol"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "easypeppol-mcp",
+      "version": "1.5.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "EASYPEPPOL_API_KEY",
+          "description": "An API key of the Peppol API. A Test key starts with fs_test_ and a Live key with fs_live_.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
