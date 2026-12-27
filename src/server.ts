@@ -20,7 +20,7 @@ import {
 } from './inputs.js';
 import { answer, failed, failure, sorted } from './results.js';
 
-const VERSION = '1.6.0';
+const VERSION = '1.7.0';
 const MB = 1024 * 1024;
 const PDF_MAX_BYTES = 5 * MB;
 const UBL_MAX_BYTES = 20 * MB;
