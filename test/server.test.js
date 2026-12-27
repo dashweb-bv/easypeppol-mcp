@@ -375,10 +375,11 @@ test('sends UBL from a file and as text', async () => {
 test('waits for the result of an invoice that is on its way', async () => {
   const status = `GET /v1/peppol/invoice/${submissionId}`;
   answers[status] = [200, { data: { submissionId, status: 'sending' } }];
+  const asked = once(api, 'request');
   const waiting = call('get_invoice_status', { submissionId });
-  setTimeout(() => {
-    answers[status] = [200, { data: { submissionId, status: 'delivered' } }];
-  }, 500);
+  const [, response] = await asked;
+  await once(response, 'finish');
+  answers[status] = [200, { data: { submissionId, status: 'delivered' } }];
   assert.equal((await waiting).data.status, 'delivered');
   assert.equal(requests.length, 2);
 });
