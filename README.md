@@ -104,7 +104,7 @@ Delete the key with the name of the app in the Peppol & PDF API console. The app
 
 ## Build your own integration
 
-Do you send invoices from your own software? Then use the [Peppol API](https://www.budgetinvoice.com/developers) or `easypeppol` for [Node.js](https://www.npmjs.com/package/easypeppol), [Python](https://pypi.org/project/easypeppol/) or [PHP](https://packagist.org/packages/easypeppol/easypeppol).
+Do you send invoices from your own software? Then use the [Peppol API](https://www.budgetinvoice.com/developers) or `easypeppol` for [Node.js](https://www.npmjs.com/package/easypeppol), [Python](https://pypi.org/project/easypeppol/), [PHP](https://packagist.org/packages/easypeppol/easypeppol) or [.NET](https://www.nuget.org/packages/EasyPeppol).
 
 ## Support
 

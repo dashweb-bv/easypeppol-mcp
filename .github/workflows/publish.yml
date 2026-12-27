@@ -57,7 +57,7 @@ jobs:
     needs: pack
     if: needs.pack.outputs.new == 'true'
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 40
     # Only open to main. npm trusts this file together with this environment.
     environment: npm
     permissions:
@@ -70,4 +70,14 @@ jobs:
         with:
           node-version: 26
           package-manager-cache: false
-      - run: npm publish ./*.tgz
+      # Sigstore, which signs the package, is sometimes down for a while. A try
+      # that failed can still have reached npm, so a new one looks there first.
+      - run: |
+          version=$(tar -xOf ./*.tgz package/package.json | jq -er .version)
+          for pause in 60 300 900; do
+            npm publish ./*.tgz && exit 0
+            echo "Trying again in $pause seconds"
+            sleep "$pause"
+            [ "$(npm view "easypeppol-mcp@$version" version)" = "$version" ] && exit 0
+          done
+          npm publish ./*.tgz
